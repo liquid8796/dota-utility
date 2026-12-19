@@ -40,7 +40,7 @@ public sealed record DotaOffsets(
     ushort FogCurrentVisibleBit,
     int EntityIdentityHandle = 0x10,
     int ServerBaseEntityTeamNumber = 0x344,
-    int ServerBaseModelEntityTeamVisibilityBitmask = 0x544,
+    int ServerBaseModelEntityTeamVisibilityBitmask = 0xFB4,
     int BaseEntityLifeState = 0x354,
     int BaseNpcInvisibilityLevel = 0xD5C,
     int BaseNpcDayTimeVisionRange = 0xE10,

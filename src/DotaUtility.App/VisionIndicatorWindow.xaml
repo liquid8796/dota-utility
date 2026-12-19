@@ -17,7 +17,7 @@
     <!--
         Static GPU-cached Dota 2 particle indicators:
         1) Overhead Sentry / True Sight particle (particles/items2_fx/true_sight_debuff.vpcf) above the hero's head.
-        2) Ground range_display.vpcf particle circle around the hero's feet when visible.
+        2) Town Portal Scroll teleport particle (particles/items2_fx/teleport_start.vpcf) enveloping the hero when visible.
         No Storyboard animations run on this layered window so WPF only uploads the bitmap when state changes.
     -->
     <Grid Background="Transparent"
@@ -89,46 +89,73 @@
                      Fill="#FFFFFFFF"/>
         </Grid>
 
-        <!-- 2. Ground Dota 2 range_display.vpcf Particle Ring (around hero's feet) -->
+        <!-- 2. Ground Dota 2 Teleport Vanish Ring Particle (circular shockwave ring on the ground when TP finishes) -->
         <Grid x:Name="Indicator"
               Width="316"
               Height="146"
               HorizontalAlignment="Center"
               VerticalAlignment="Bottom"
               Margin="0,0,0,17">
-            <!-- Soft inner range_display ground edge falloff -->
-            <Ellipse Width="296"
-                     Height="128"
+            <!-- Outer soft teleport shockwave ground falloff (hollow center so hero & terrain remain completely clear) -->
+            <Ellipse Width="302"
+                     Height="130"
                      HorizontalAlignment="Center"
                      VerticalAlignment="Center"
-                     Stroke="#3838E58B"
-                     StrokeThickness="8">
+                     Stroke="#3428C8FF"
+                     StrokeThickness="10">
                 <Ellipse.Fill>
                     <RadialGradientBrush Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
-                        <GradientStop Color="#0038E58B" Offset="0.0"/>
-                        <GradientStop Color="#0538E58B" Offset="0.72"/>
-                        <GradientStop Color="#2446F29C" Offset="0.93"/>
-                        <GradientStop Color="#0038E58B" Offset="1.0"/>
+                        <GradientStop Color="#0028C8FF" Offset="0.0"/>
+                        <GradientStop Color="#0028C8FF" Offset="0.70"/>
+                        <GradientStop Color="#1E38E2FF" Offset="0.88"/>
+                        <GradientStop Color="#3C64F4FF" Offset="0.96"/>
+                        <GradientStop Color="#0028C8FF" Offset="1.0"/>
                     </RadialGradientBrush>
                 </Ellipse.Fill>
             </Ellipse>
 
-            <!-- Crisp Dota 2 range_display.vpcf core ring -->
-            <Ellipse Width="292"
+            <!-- Outer golden-amber Town Portal Scroll vanish rim -->
+            <Ellipse Width="298"
+                     Height="128"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Center"
+                     Stroke="#C8FFD668"
+                     StrokeThickness="1.6"/>
+
+            <!-- Primary bright cyan-white Dota 2 teleport vanish shockwave ring -->
+            <Ellipse Width="290"
                      Height="124"
                      HorizontalAlignment="Center"
                      VerticalAlignment="Center"
-                     Stroke="#E652FFAA"
-                     StrokeThickness="2.2"/>
+                     Stroke="#F26EF6FF"
+                     StrokeThickness="2.8"/>
 
-            <!-- Subtle particle sparkle segments along the ring perimeter -->
-            <Ellipse Width="284"
+            <!-- Crisp white-hot inner core filament of the teleport ring -->
+            <Ellipse Width="288"
+                     Height="122"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Center"
+                     Stroke="#D8FFFFFF"
+                     StrokeThickness="1.1"/>
+
+            <!-- Segmented golden-cyan teleport rune ring along the ground perimeter -->
+            <Ellipse Width="278"
                      Height="118"
                      HorizontalAlignment="Center"
                      VerticalAlignment="Center"
-                     Stroke="#88A8FFD4"
-                     StrokeThickness="1.2"
-                     StrokeDashArray="6 4 2 5"
+                     Stroke="#D0FFE082"
+                     StrokeThickness="1.8"
+                     StrokeDashArray="7 3 2 3"
+                     StrokeDashCap="Round"/>
+
+            <!-- Inner dissipating teleport ripple ring (characteristic vanish ring when leaving TP spot) -->
+            <Ellipse Width="262"
+                     Height="110"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Center"
+                     Stroke="#8858ECFF"
+                     StrokeThickness="1.3"
+                     StrokeDashArray="4 4 1.5 4"
                      StrokeDashCap="Round"/>
         </Grid>
     </Grid>

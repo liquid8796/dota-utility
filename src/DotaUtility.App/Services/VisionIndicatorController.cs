@@ -15,6 +15,7 @@ public sealed partial class VisionIndicatorController : IDisposable
     private readonly DotaHeroScreenProjector _projector;
     private readonly VisionIndicatorWindow _window;
     private readonly MinimapOverlayWindow? _minimapWindow;
+    private readonly WorldOverlayWindow? _worldOverlayWindow;
     private readonly IAppSettingsService? _settingsService;
     private readonly DispatcherTimer _timer;
 
@@ -27,12 +28,14 @@ public sealed partial class VisionIndicatorController : IDisposable
         DotaHeroScreenProjector projector,
         VisionIndicatorWindow window,
         MinimapOverlayWindow? minimapWindow = null,
-        IAppSettingsService? settingsService = null)
+        IAppSettingsService? settingsService = null,
+        WorldOverlayWindow? worldOverlayWindow = null)
     {
         _monitor = monitor ?? throw new ArgumentNullException(nameof(monitor));
         _projector = projector ?? throw new ArgumentNullException(nameof(projector));
         _window = window ?? throw new ArgumentNullException(nameof(window));
         _minimapWindow = minimapWindow;
+        _worldOverlayWindow = worldOverlayWindow;
         _settingsService = settingsService;
         _timer = new DispatcherTimer(DispatcherPriority.Render, window.Dispatcher)
         {
@@ -46,6 +49,7 @@ public sealed partial class VisionIndicatorController : IDisposable
         ObjectDisposedException.ThrowIf(_disposed, this);
         _window.InitializeOverlay();
         _minimapWindow?.InitializeOverlay();
+        _worldOverlayWindow?.InitializeOverlay();
         _timer.Start();
     }
 
@@ -63,6 +67,8 @@ public sealed partial class VisionIndicatorController : IDisposable
         _window.Close();
         _minimapWindow?.HideOverlay();
         _minimapWindow?.Close();
+        _worldOverlayWindow?.HideOverlay();
+        _worldOverlayWindow?.Close();
         GC.SuppressFinalize(this);
     }
 
@@ -80,13 +86,17 @@ public sealed partial class VisionIndicatorController : IDisposable
             {
                 _window.HideIndicator();
                 _minimapWindow?.HideOverlay();
+                _worldOverlayWindow?.HideOverlay();
                 return;
             }
 
+            var showEnemyHeroes = _settingsService?.Current.ShowEnemyHeroesOnMinimap == true;
+            var showEnemyTeleports = _settingsService?.Current.ShowEnemyTeleports == true;
+            var showEnemyWards = _settingsService?.Current.ShowEnemyWards == true;
+
             if (_minimapWindow is not null
                 && !engineBridgeActive
-                && _settingsService?.Current.ShowEnemyHeroesOnMinimap == true
-                && snapshot.EnemyHeroes is { Count: > 0 } enemyHeroes)
+                && (showEnemyHeroes || showEnemyTeleports || showEnemyWards))
             {
                 _minimapWindow.ShowMarkers(
                     processId,
@@ -94,11 +104,41 @@ public sealed partial class VisionIndicatorController : IDisposable
                     bounds.Top,
                     bounds.Width,
                     bounds.Height,
-                    enemyHeroes);
+                    snapshot.EnemyHeroes ?? [],
+                    snapshot.EnemyTeleports,
+                    showEnemyHeroes,
+                    showEnemyTeleports,
+                    snapshot.EnemyWards,
+                    showEnemyWards);
             }
             else
             {
                 _minimapWindow?.HideOverlay();
+            }
+
+            if (_worldOverlayWindow is not null
+                && !engineBridgeActive
+                && (showEnemyHeroes || showEnemyTeleports || showEnemyWards)
+                && _projector.TryReadViewMatrix(out var viewMatrix))
+            {
+                _worldOverlayWindow.UpdateWorldOverlay(
+                    processId,
+                    dotaWindow,
+                    bounds.Left,
+                    bounds.Top,
+                    bounds.Width,
+                    bounds.Height,
+                    in viewMatrix,
+                    snapshot.EnemyHeroes,
+                    snapshot.EnemyTeleports,
+                    showEnemyHeroes,
+                    showEnemyTeleports,
+                    snapshot.EnemyWards,
+                    showEnemyWards);
+            }
+            else
+            {
+                _worldOverlayWindow?.HideOverlay();
             }
 
             if (engineBridgeActive)
@@ -135,12 +175,14 @@ public sealed partial class VisionIndicatorController : IDisposable
             InvalidateDotaWindow();
             _window.HideIndicator();
             _minimapWindow?.HideOverlay();
+            _worldOverlayWindow?.HideOverlay();
         }
         catch (InvalidOperationException)
         {
             InvalidateDotaWindow();
             _window.HideIndicator();
             _minimapWindow?.HideOverlay();
+            _worldOverlayWindow?.HideOverlay();
         }
     }
 

@@ -386,13 +386,17 @@
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="16"/>
-                                <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="10"/>
                                 <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="6"/>
                                 <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="6"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="6"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="6"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="6"/>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="Auto"/>
@@ -440,26 +444,64 @@
                                 </Grid>
                             </Border>
 
-                            <!-- Enemy Hero Minimap Icons Checkbox -->
-                            <Border Grid.Row="8" Background="#167C5CFF" BorderBrush="#387C5CFF" BorderThickness="1" CornerRadius="14" Padding="14,11">
+                            <!-- Enemy Hero Minimap & Screen Icons Checkbox -->
+                            <Border Grid.Row="8" Background="#167C5CFF" BorderBrush="#387C5CFF" BorderThickness="1" CornerRadius="12" Padding="12,8">
                                 <CheckBox IsChecked="{Binding ShowEnemyHeroesOnMinimap, Mode=TwoWay}"
                                           VerticalContentAlignment="Center"
                                           Cursor="Hand">
                                     <StackPanel Margin="8,0,0,0">
-                                        <TextBlock Text="Show enemy hero icons on Minimap"
-                                                   FontSize="12"
+                                        <TextBlock Text="Show enemy hero icons (Minimap &amp; Screen)"
+                                                   FontSize="11.5"
                                                    FontWeight="SemiBold"
                                                    Foreground="{StaticResource TextPrimaryBrush}"/>
-                                        <TextBlock Text="Display enemy hero icons everywhere on the Dota 2 minimap"
-                                                   FontSize="10"
+                                        <TextBlock Text="Display Fog-of-War enemy hero icons on minimap &amp; main screen (auto-hides when visible)"
+                                                   FontSize="9"
                                                    Foreground="#C7BEFF"
-                                                   Margin="0,2,0,0"
+                                                   Margin="0,1,0,0"
                                                    TextWrapping="Wrap"/>
                                     </StackPanel>
                                 </CheckBox>
                             </Border>
 
-                            <Border Grid.Row="10" Background="#0F4FE3A4" BorderBrush="#224FE3A4" BorderThickness="1" CornerRadius="14" Padding="13,10">
+                            <!-- Enemy Teleports Checkbox -->
+                            <Border Grid.Row="10" Background="#1638B6FF" BorderBrush="#3849D4FF" BorderThickness="1" CornerRadius="12" Padding="12,8">
+                                <CheckBox IsChecked="{Binding ShowEnemyTeleports, Mode=TwoWay}"
+                                          VerticalContentAlignment="Center"
+                                          Cursor="Hand">
+                                    <StackPanel Margin="8,0,0,0">
+                                        <TextBlock Text="Show enemy teleports (Source &amp; Destination)"
+                                                   FontSize="11.5"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{StaticResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="Render Dota 2 Town Portal Scroll particles at enemy TP start &amp; end locations"
+                                                   FontSize="9"
+                                                   Foreground="#B5E8FF"
+                                                   Margin="0,1,0,0"
+                                                   TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </CheckBox>
+                            </Border>
+
+                            <!-- Enemy Wards / Sentries Checkbox -->
+                            <Border Grid.Row="12" Background="#16FFD452" BorderBrush="#38FFD452" BorderThickness="1" CornerRadius="12" Padding="12,8">
+                                <CheckBox IsChecked="{Binding ShowEnemyWards, Mode=TwoWay}"
+                                          VerticalContentAlignment="Center"
+                                          Cursor="Hand">
+                                    <StackPanel Margin="8,0,0,0">
+                                        <TextBlock Text="Show enemy Observer &amp; Sentry Wards"
+                                                   FontSize="11.5"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{StaticResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="Shop ward icons on minimap (1mm) &amp; screen (3mm) with yellow/blue vision rings"
+                                                   FontSize="9"
+                                                   Foreground="#FFE89E"
+                                                   Margin="0,1,0,0"
+                                                   TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </CheckBox>
+                            </Border>
+
+                            <Border Grid.Row="14" Background="#0F4FE3A4" BorderBrush="#224FE3A4" BorderThickness="1" CornerRadius="12" Padding="12,8">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto"/>
@@ -592,23 +634,61 @@
                     <!-- Particle Indicator & Storage Details Card -->
                     <Border Grid.Column="2" Background="#B8111521" BorderBrush="#28FFFFFF" BorderThickness="1" CornerRadius="28" Padding="25">
                         <StackPanel>
-                            <TextBlock Text="INDICATOR &amp; MINIMAP" FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}"/>
-                            <TextBlock Text="In-Game Features" FontSize="18" FontWeight="SemiBold" Margin="0,5,0,14"/>
+                            <TextBlock Text="INDICATOR &amp; OVERLAYS" FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}"/>
+                            <TextBlock Text="In-Game Features" FontSize="18" FontWeight="SemiBold" Margin="0,5,0,12"/>
 
-                            <Border Background="#167C5CFF" BorderBrush="#387C5CFF" BorderThickness="1" CornerRadius="14" Padding="14,12" Margin="0,0,0,12">
+                            <Border Background="#167C5CFF" BorderBrush="#387C5CFF" BorderThickness="1" CornerRadius="12" Padding="12,8" Margin="0,0,0,8">
                                 <CheckBox IsChecked="{Binding ShowEnemyHeroesOnMinimap, Mode=TwoWay}"
                                           VerticalContentAlignment="Center"
                                           Cursor="Hand">
                                     <StackPanel Margin="8,0,0,0">
-                                        <TextBlock Text="Show enemy hero icons everywhere on Minimap"
-                                                   FontSize="12.5"
+                                        <TextBlock Text="Show enemy hero icons (Minimap &amp; Screen)"
+                                                   FontSize="11.5"
                                                    FontWeight="SemiBold"
                                                    Foreground="{StaticResource TextPrimaryBrush}"
                                                    TextWrapping="Wrap"/>
-                                        <TextBlock Text="Reveals enemy hero icons across the entire Dota 2 minimap (native VScript FoW viewer + external minimap overlay)."
-                                                   FontSize="10.5"
+                                        <TextBlock Text="Reveals Fog-of-War enemy hero icons on the Dota 2 minimap and main screen, hiding automatically when visible."
+                                                   FontSize="9.5"
                                                    Foreground="#C7BEFF"
-                                                   Margin="0,3,0,0"
+                                                   Margin="0,2,0,0"
+                                                   TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </CheckBox>
+                            </Border>
+
+                            <Border Background="#1638B6FF" BorderBrush="#3849D4FF" BorderThickness="1" CornerRadius="12" Padding="12,8" Margin="0,0,0,8">
+                                <CheckBox IsChecked="{Binding ShowEnemyTeleports, Mode=TwoWay}"
+                                          VerticalContentAlignment="Center"
+                                          Cursor="Hand">
+                                    <StackPanel Margin="8,0,0,0">
+                                        <TextBlock Text="Show enemy teleports (Source &amp; Destination)"
+                                                   FontSize="11.5"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{StaticResource TextPrimaryBrush}"
+                                                   TextWrapping="Wrap"/>
+                                        <TextBlock Text="Displays Dota 2 Town Portal Scroll particles at enemy teleport start and arrival locations."
+                                                   FontSize="9.5"
+                                                   Foreground="#B5E8FF"
+                                                   Margin="0,2,0,0"
+                                                   TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </CheckBox>
+                            </Border>
+
+                            <Border Background="#16FFD452" BorderBrush="#38FFD452" BorderThickness="1" CornerRadius="12" Padding="12,8" Margin="0,0,0,8">
+                                <CheckBox IsChecked="{Binding ShowEnemyWards, Mode=TwoWay}"
+                                          VerticalContentAlignment="Center"
+                                          Cursor="Hand">
+                                    <StackPanel Margin="8,0,0,0">
+                                        <TextBlock Text="Show enemy Observer &amp; Sentry Wards"
+                                                   FontSize="11.5"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{StaticResource TextPrimaryBrush}"
+                                                   TextWrapping="Wrap"/>
+                                        <TextBlock Text="Displays Dota 2 shop icons on minimap (1mm) &amp; screen (3mm) with yellow (Observer) and blue (Sentry) range lines."
+                                                   FontSize="9.5"
+                                                   Foreground="#FFE89E"
+                                                   Margin="0,2,0,0"
                                                    TextWrapping="Wrap"/>
                                     </StackPanel>
                                 </CheckBox>
@@ -617,8 +697,8 @@
                             <Border Style="{StaticResource MetricCardStyle}" Margin="0,0,0,10">
                                 <StackPanel>
                                     <TextBlock Text="RENDERING MODE" FontSize="8" Foreground="{StaticResource TextMutedBrush}"/>
-                                    <TextBlock Text="range_display + true_sight_debuff" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource HiddenBrush}" Margin="0,4,0,0"/>
-                                    <TextBlock Text="Feet range_display particle ring + overhead Sentry particle."
+                                    <TextBlock Text="teleport_start + true_sight_debuff" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource HiddenBrush}" Margin="0,4,0,0"/>
+                                    <TextBlock Text="Town Portal Scroll teleport particle when visible + overhead Sentry particle."
                                                FontSize="10.5"
                                                Foreground="{StaticResource TextSecondaryBrush}"
                                                Margin="0,4,0,0"

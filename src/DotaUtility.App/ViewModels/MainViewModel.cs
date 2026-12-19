@@ -149,6 +149,38 @@ public sealed class MainViewModel : ViewModelBase, IAsyncDisposable
         }
     }
 
+    public bool ShowEnemyTeleports
+    {
+        get => _settings.ShowEnemyTeleports;
+        set
+        {
+            if (_settings.ShowEnemyTeleports == value)
+            {
+                return;
+            }
+
+            _settings = _settings with { ShowEnemyTeleports = value };
+            _settingsService.Save(_settings);
+            OnPropertyChanged();
+        }
+    }
+
+    public bool ShowEnemyWards
+    {
+        get => _settings.ShowEnemyWards;
+        set
+        {
+            if (_settings.ShowEnemyWards == value)
+            {
+                return;
+            }
+
+            _settings = _settings with { ShowEnemyWards = value };
+            _settingsService.Save(_settings);
+            OnPropertyChanged();
+        }
+    }
+
     public string CloseBehaviorSummaryText => _settings.RememberCloseChoice
         ? _settings.CloseBehavior == CloseBehavior.MinimizeToTray
             ? "Remembered: Minimize to System Tray automatically when clicking Close."

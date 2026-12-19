@@ -13,7 +13,9 @@ public enum CloseBehavior
 public sealed record AppSettings(
     CloseBehavior CloseBehavior = CloseBehavior.MinimizeToTray,
     bool RememberCloseChoice = false,
-    bool ShowEnemyHeroesOnMinimap = false);
+    bool ShowEnemyHeroesOnMinimap = false,
+    bool ShowEnemyTeleports = false,
+    bool ShowEnemyWards = false);
 
 public interface IAppSettingsService
 {

@@ -14,15 +14,17 @@
         IsHitTestVisible="False"
         UseLayoutRounding="True"
         SnapsToDevicePixels="True">
-    <Canvas x:Name="MinimapCanvas"
-            Width="244"
-            Height="244"
-            Background="Transparent"
-            ClipToBounds="True">
-        <Canvas.CacheMode>
-            <BitmapCache EnableClearType="False"
-                         RenderAtScale="1"
-                         SnapsToDevicePixels="True"/>
-        </Canvas.CacheMode>
-    </Canvas>
+    <Viewbox Stretch="Fill">
+        <Canvas x:Name="MinimapCanvas"
+                Width="244"
+                Height="244"
+                Background="Transparent"
+                ClipToBounds="True">
+            <Canvas.CacheMode>
+                <BitmapCache EnableClearType="False"
+                             RenderAtScale="1"
+                             SnapsToDevicePixels="True"/>
+            </Canvas.CacheMode>
+        </Canvas>
+    </Viewbox>
 </Window>

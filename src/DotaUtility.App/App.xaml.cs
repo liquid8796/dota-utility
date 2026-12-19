@@ -127,12 +127,14 @@ public partial class App : System.Windows.Application
             _memory,
             DotaOffsets.Current,
             buildCompatibility);
+        var iconProvider = new DotaMinimapIconProvider();
         _visionIndicatorController = new VisionIndicatorController(
             monitor,
             screenProjector,
             new VisionIndicatorWindow(),
-            new MinimapOverlayWindow(),
-            settingsService);
+            new MinimapOverlayWindow(iconProvider),
+            settingsService,
+            new WorldOverlayWindow(iconProvider));
         _visionIndicatorController.Start();
 
         _ = StartMonitorAsync(_viewModel, logger);

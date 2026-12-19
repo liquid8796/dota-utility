@@ -5,7 +5,25 @@ public readonly record struct EnemyHeroMinimapMarker(
     string HeroName,
     float WorldX,
     float WorldY,
-    bool IsLive = true);
+    bool IsLive = true,
+    float WorldZ = 128f,
+    bool IsVisibleToLocalTeam = false);
+
+public readonly record struct EnemyHeroTeleportMarker(
+    ulong SourceKey,
+    string HeroName,
+    float WorldX,
+    float WorldY,
+    float WorldZ,
+    bool IsDestination);
+
+public readonly record struct EnemyWardMarker(
+    int EntityIndex,
+    bool IsSentry,
+    float WorldX,
+    float WorldY,
+    float WorldZ = 128f,
+    float Radius = 1600f);
 
 public sealed record VisibilitySnapshot(
     VisibilityState State,
@@ -19,7 +37,9 @@ public sealed record VisibilitySnapshot(
     ulong? HeroAddress = null,
     int? LocalPlayerId = null,
     bool IsInEnemySentry = false,
-    IReadOnlyList<EnemyHeroMinimapMarker>? EnemyHeroes = null)
+    IReadOnlyList<EnemyHeroMinimapMarker>? EnemyHeroes = null,
+    IReadOnlyList<EnemyHeroTeleportMarker>? EnemyTeleports = null,
+    IReadOnlyList<EnemyWardMarker>? EnemyWards = null)
 {
     public static VisibilitySnapshot Unknown(
         string detail,

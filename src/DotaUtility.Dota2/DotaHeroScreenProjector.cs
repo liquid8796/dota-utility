@@ -78,7 +78,36 @@ public sealed class DotaHeroScreenProjector
         return TryProjectWorldPoint(worldPosition, matrix, viewportWidth, viewportHeight, out point);
     }
 
-    internal static bool TryProjectWorldPoint(
+    public bool TryReadViewMatrix(out Matrix4x4 matrix)
+    {
+        matrix = default;
+        if (_buildCompatibility is not null
+            && !_buildCompatibility.TryValidate(out _))
+        {
+            return false;
+        }
+
+        if (!_memory.IsAttached || _memory.ProcessId is not int processId)
+        {
+            return false;
+        }
+
+        var attachmentGeneration = (_memory as IProcessAttachmentGeneration)?.AttachmentGeneration;
+        if (!TryResolveViewMatrix(processId, out var viewMatrixAddress)
+            || !_memory.TryRead<Matrix4x4>(viewMatrixAddress, out matrix)
+            || !IsFinite(matrix)
+            || !_memory.IsAttached
+            || _memory.ProcessId != processId
+            || (_memory as IProcessAttachmentGeneration)?.AttachmentGeneration != attachmentGeneration)
+        {
+            matrix = default;
+            return false;
+        }
+
+        return true;
+    }
+
+    public static bool TryProjectWorldPoint(
         Vector3 worldPosition,
         Matrix4x4 matrix,
         double viewportWidth,
@@ -118,6 +147,56 @@ public sealed class DotaHeroScreenProjector
             || !float.IsFinite(normalizedY)
             || normalizedX is < -1f or > 1f
             || normalizedY is < -1f or > 1f)
+        {
+            return false;
+        }
+
+        point = new DotaScreenPoint(
+            (normalizedX + 1d) * 0.5d * viewportWidth,
+            (1d - normalizedY) * 0.5d * viewportHeight);
+        return true;
+    }
+
+    public static bool TryProjectWorldPointUnclamped(
+        Vector3 worldPosition,
+        Matrix4x4 matrix,
+        double viewportWidth,
+        double viewportHeight,
+        out DotaScreenPoint point)
+    {
+        point = default;
+        if (viewportWidth <= 0 || viewportHeight <= 0 || !IsFinite(worldPosition) || !IsFinite(matrix))
+        {
+            return false;
+        }
+
+        var clipX = (worldPosition.X * matrix.M11)
+            + (worldPosition.Y * matrix.M12)
+            + (worldPosition.Z * matrix.M13)
+            + matrix.M14;
+        var clipY = (worldPosition.X * matrix.M21)
+            + (worldPosition.Y * matrix.M22)
+            + (worldPosition.Z * matrix.M23)
+            + matrix.M24;
+        var clipW = (worldPosition.X * matrix.M41)
+            + (worldPosition.Y * matrix.M42)
+            + (worldPosition.Z * matrix.M43)
+            + matrix.M44;
+
+        if (!float.IsFinite(clipX)
+            || !float.IsFinite(clipY)
+            || !float.IsFinite(clipW)
+            || clipW < MinimumClipW)
+        {
+            return false;
+        }
+
+        var normalizedX = clipX / clipW;
+        var normalizedY = clipY / clipW;
+        if (!float.IsFinite(normalizedX)
+            || !float.IsFinite(normalizedY)
+            || normalizedX is < -8f or > 8f
+            || normalizedY is < -8f or > 8f)
         {
             return false;
         }
